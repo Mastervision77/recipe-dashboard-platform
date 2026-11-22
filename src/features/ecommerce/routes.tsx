@@ -4,6 +4,7 @@ import Blog from "./pages/blog/Blog";
 import BlogCreate from "./pages/blog/BlogCreate";
 import BlogEdit from "./pages/blog/BlogEdit";
 import Categories from "./pages/categories/Categories";
+import Contact from "./pages/contact/Contact";
 
 
 
@@ -13,6 +14,7 @@ export const ecommerceRoutes = (
     {/* about page */}
     <Route path="admin/shop/dashboard" element={<h1>da</h1>} />
     <Route path="admin/shop/about-page" element={<About />} />
+    <Route path="admin/shop/contact-us-page" element={<Contact />} />
     <Route path="admin/shop/blog-page" element={<Blog />} />
 
     <Route path="admin/shop/blog-page/new" element={<BlogCreate />} />

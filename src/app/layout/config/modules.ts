@@ -2,7 +2,7 @@ import { CiGlobe, CiSettings } from "react-icons/ci";
 import type { IconType } from "react-icons/lib";
 import { LuFileText, LuLayoutDashboard, LuShieldCheck, LuShoppingBag, LuTags } from "react-icons/lu";
 import { PiUsers } from "react-icons/pi";
-import { GrArticle } from "react-icons/gr";
+import { GrArticle, GrContact } from "react-icons/gr";
 
 
 export type NavItem = {
@@ -88,6 +88,7 @@ export const adminModules: AdminModule[] = [
             icon: CiSettings,
             children: [
               { title: "محتوي من نحن", href: "/admin/shop/about-page", icon: LuLayoutDashboard },
+              { title: "محتوي تواصل معنا", href: "/admin/shop/contact-us-page", icon: GrContact },
               {
               title: "المدونات",
               href: "/admin/shop",
