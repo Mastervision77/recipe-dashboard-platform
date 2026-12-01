@@ -4,12 +4,12 @@ import type { BlogFormValues } from "../../types/blogs.types";
 import {
   basicSchema,
   contentSchema,
-  mediaSchema,
+  editImagesSchema,
 } from "../../schema/blogs.schema";
 import {
   buildBasicFormData,
   buildContentFormData,
-  buildMediaFormData,
+  buildImagesFormData,
 } from "../../utils/blogs.utils";
 import { BasicTab } from "./BasicTab";
 import { ContentTab } from "./ContentTab";
@@ -51,10 +51,12 @@ export const blogTabs: BlogTab[] = [
   }),
   tab({
     id: "media",
-    label: "الصور والمنتجات",
-    savedMessage: "تم حفظ الصور والمنتجات بنجاح",
-    schema: mediaSchema,
-    build: (v) => buildMediaFormData(v),
+    label: "الصور",
+    savedMessage: "تم حفظ الصور بنجاح",
+    // تاب المنتجات مخفي حاليًا، فمينفعش product_ids يوقف حفظ الصور.
+    // لما ProductsTab يرجع: ضيف productsSchema هنا واستخدم buildMediaFormData
+    schema: editImagesSchema,
+    build: (v) => buildImagesFormData(v),
     Component: MediaTab,
   }),
 ];

@@ -78,13 +78,11 @@ export default function BlogPartForm({ tab, record }: Props) {
       enableReinitialize
       validationSchema={tab.schema}
       onSubmit={async (values) => {
-        try {
+        // بره الـ try عشان أي خطأ في تجهيز البيانات ميتبلعش في صمت
+        const formData = tab.build(values);
 
-          console.log(values)
-          await mutateAsync({
-            formData: tab.build(values),
-            message: tab.savedMessage,
-          });
+        try {
+          await mutateAsync({ formData, message: tab.savedMessage });
         } catch {
           // رسالة الخطأ بتظهر من onError في الـ hook
         }

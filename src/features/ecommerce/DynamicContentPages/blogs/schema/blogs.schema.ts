@@ -15,18 +15,21 @@ const bilingual = (label: string, max = 255) =>
 const MAX_SIZE = 5 * 1024 * 1024; // 5MB
 const ALLOWED = ["image/jpeg", "image/png", "image/webp"];
 
-// الصورة مطلوبة: File جديد أو URL قديم
-const image = (label: string) =>
+// لو اتختار File جديد بنتأكد من النوع والحجم
+const optionalImage = () =>
   Yup.mixed<File | string>()
-    .test("required", `${label} مطلوبة`, (v) =>
-      v instanceof File ? true : typeof v === "string" && v.trim() !== "",
-    )
     .test("type", "الصيغة لازم تكون JPG أو PNG أو WebP", (v) =>
       v instanceof File ? ALLOWED.includes(v.type) : true,
     )
     .test("size", "حجم الصورة لازم يكون أقل من 5MB", (v) =>
       v instanceof File ? v.size <= MAX_SIZE : true,
     );
+
+// الصورة مطلوبة: File جديد أو URL قديم
+const image = (label: string) =>
+  optionalImage().test("required", `${label} مطلوبة`, (v) =>
+    v instanceof File ? true : typeof v === "string" && v.trim() !== "",
+  );
 
 // ---------- كل tab له schema مستقل (بيتفحص ويتحفظ لوحده) ----------
 export const basicSchema = Yup.object({
@@ -53,6 +56,12 @@ export const contentSchema = Yup.object({
 export const imagesSchema = Yup.object({
   cover_image: image("صورة الكارت"),
   hero_banner: image("صورة البانر"),
+});
+
+// التعديل: كل صورة تتغير لوحدها، فمفيش إلزام إن التانية تكون موجودة
+export const editImagesSchema = Yup.object({
+  cover_image: optionalImage(),
+  hero_banner: optionalImage(),
 });
 
 export const productsSchema = Yup.object({

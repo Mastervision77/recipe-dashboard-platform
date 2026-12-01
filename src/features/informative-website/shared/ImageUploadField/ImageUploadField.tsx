@@ -100,9 +100,11 @@ export function ImageUploadField({
                 type="file"
                 accept="image/*"
                 className="hidden"
-                onChange={(e) =>
-                    handleFile(e.target.files?.[0])
-                }
+                onChange={(e) => {
+                    handleFile(e.target.files?.[0]);
+                    // عشان اختيار نفس الملف تاني يشغّل onChange
+                    e.target.value = "";
+                }}
             />
 
             {meta.touched && meta.error && (
