@@ -16,27 +16,44 @@ export function BasicTab() {
   return (
     <div className="space-y-6" dir="rtl">
       <div className="space-y-2">
-        <label className={labelClass} htmlFor="category_id">
-          التصنيف
-        </label>
-        <Field
-          as="select"
-          id="category_id"
-          name="category_id"
-          disabled={isLoading}
-          className={textareaClass}
-        >
-          <option value="">
-            {isLoading ? "جاري التحميل..." : "اختاري التصنيف"}
-          </option>
-          {categories.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name?.ar || c.name?.en}
-            </option>
-          ))}
-        </Field>
-        <FieldError name="category_id" />
-      </div>
+  <label className={labelClass} htmlFor="category_id">
+    التصنيف
+  </label>
+
+  <div className="relative">
+    <Field
+      as="select"
+      id="category_id"
+      name="category_id"
+      disabled={isLoading}
+      className="w-full appearance-none rounded-xl border border-gray-200 bg-white px-4 py-3.5 pr-4 pl-10 text-sm text-gray-700 shadow-sm outline-none transition-all duration-200 hover:border-gray-300 focus:border-primary focus:ring cursor-pointer focus:ring-primary/10 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-400"
+    >
+      <option value="">
+        {isLoading ? "جاري التحميل..." : "اختار التصنيف"}
+      </option>
+
+      {categories.map((c) => (
+        <option key={c.id} value={c.id}>
+          {c.name?.ar || c.name?.en}
+        </option>
+      ))}
+    </Field>
+
+    <svg
+      className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  </div>
+
+  <FieldError name="category_id" />
+</div>
 
       <div className="space-y-2">
         <BilingualField
